@@ -1,45 +1,34 @@
 # Build the Aqueduct — handoff
 
-Live presentation game for a 6-minute group talk at the IE EMBA face-to-face session in Segovia.
+Self-guided web game about trust at work, for anyone who visits the link (GitHub Pages: https://ads352.github.io/Segovia/).
+It started as the live game for Group E's 6-minute talk at the IE EMBA Self-Leadership Week in Segovia (Oct 2026);
+since Dec 2026 it is self-navigated: no presenter, no Kahoot, no timer.
 Topic: acting on team feedback, and closing the loop, builds trust and psychological safety.
 Framework: **Ask · Listen · Act · Tell**. Story: everyone says listen; but people don't speak unless you ask;
 and they never speak again if you don't act and tell. "Tell" is the keystone.
 Presented by Group E: Lina, Omar, Paul, Ariel, Rodrigo, Sultan (first names only on screen; the site is public, so no photos or full names).
-Owner: Ariel (engineering director, EMBA student). Audience: EMBA cohort in a room, one projector.
+Owner: Ariel (engineering director, EMBA student). Audience: anyone with the link, on desktop or phone.
 
 ## What exists
 - `index.html` — the whole game. One file, vanilla HTML/CSS/JS, no build step, no dependencies.
 - Only external call: Google Fonts (Bricolage Grotesque, Atkinson Hyperlegible). Falls back to system sans if offline.
-- Open by double-clicking `index.html` in a browser. That is also how it runs on stage.
+- Open by double-clicking `index.html`, or visit the GitHub Pages site (deploys from `main`).
 - A published copy exists as a claude.ai artifact (version 1). This folder is now the source of truth.
 
-## How it runs on stage
-- Set-up before the talk: browser window with the game on one half of the screen, Kahoot on the other. Press `P` once.
-  The opening screen has a small "Open Kahoot ↗" link (footer, bottom left; `KAHOOT_URL`) that opens the group's Kahoot in its own window.
-- Presentation mode (`P`, remembered): full screen for the opening and the closing, back to the side-by-side window
-  for the setup screen (people join Kahoot) and the three rounds. Follows back/forward too. Turns on Kahoot buttons.
-  Full screen needs a key press or click, so it applies on the first key after loading.
-- Presenter A reads the feedback aloud. The room votes in Kahoot (or with 1–4 fingers if Kahoot is off).
-- Presenter B drives the laptop:
-  - `1`–`4` pick the majority vote (only during a round)
-  - `Space` / `Enter` / `→` / `PageDown` advance
-  - `←` / `Backspace` / `PageUp` go back one step, including undoing a vote (snapshot stack `past`; the clock keeps running)
-  - Clickers send PageUp/PageDown, so a presentation remote works for next/back
-  - `R` restart, `T` hide/show timer, `F` fullscreen, `?` show/hide key hints
-- Timer starts on the first advance, turns red at 5:30.
+## How visitors use it
+- On-screen buttons on every screen: `← Back` (disabled at the start) and a primary forward button
+  (`Next`, `Start`, `Two weeks later`, `See the arch`, `Play again`). Rounds have no forward button: click an answer.
+- Keyboard also works: `1`–`4` choose, `→`/`Space`/`Enter`/`PageDown` next, `←`/`Backspace`/`PageUp` back
+  (including undoing a choice; snapshot stack `past`), `R` start again, `F` full screen, `?` show/hide key hints.
+  Space/Enter on a focused button just clicks that button.
+- Each result screen has a lesson box (`LESSONS`): which of Ask/Listen/Act/Tell that choice covered, and one line on why.
+- On phones the page scrolls; after a choice or a scene change it scrolls back to the arch (`toTop`) so stones are seen moving.
+- Link previews: `<meta name="description">` and Open Graph title/description in the head.
 
 ## Layout follows the window shape
-- Wide windows (full screen) use two columns. Narrow ones (aspect ratio ≤ 5:4, e.g. half the screen next to Kahoot,
-  or width ≤ 820px) stack the arch above a short panel, hide the wide-only lines (`.wide-only`) and,
-  on result screens, show only the chosen card. Switches by itself when full screen is entered or left.
-
-## Kahoot mode (`K`, or open `index.html#kahoot`; remembered in localStorage)
-- Content only, not layout: round choices become Kahoot-coloured buttons
-  (1 red triangle, 2 blue diamond, 3 yellow circle, 4 green square) and copy says "Vote in Kahoot".
-  Answer order in Kahoot must match.
-- Kahoot cannot be embedded or read automatically. Presenter B clicks the Kahoot winner in the game.
-- Kahoot can be dropped on the day if Wi-Fi fails: press K to go back to finger votes.
-- Kahoot questions and set-up: `KAHOOT.md`. `Kahoot-polls.pdf` (from `kahoot-polls.html`) is the upload for Kahoot AI; keep all three in sync with `ROUNDS` order.
+- Wide windows use two columns. Narrow ones (aspect ratio ≤ 5:4, or width ≤ 820px) stack the arch above a short panel,
+  hide `.wide-only` lines (including "What do you do?") and, on result screens, show only the chosen card.
+- Phones (≤ 600px): 15px type, full-size arch, page scrolls; the footer keyboard hint is hidden.
 
 ## Scene flow
 `open (3 steps) → setup → round 1 → result → round 2 → result → round 3 → result → close`
@@ -49,8 +38,6 @@ Owner: Ariel (engineering director, EMBA student). Audience: EMBA cohort in a ro
   toggles classes: the next box lights up (with a short glow), the new line fades in, earlier lines grey out, the quote cross-fades.
 - `setup`: Segovia hook and game rules.
 - `close`: arch result plus framework score (how many of 3 rounds each step was done), and the "this week" ask.
-- Time plan: open ~0:50, rounds ~3:30, close ~0:40.
-
 ## Game rules (in `ROUNDS` and `choose()`)
 - Arch has 9 voussoirs. Start at 3 stones (`START`), goal 9 (`TARGET`). Keystone fills last (`FILL_ORDER`).
 - Each round: one team member's feedback, four leader reactions:
@@ -72,8 +59,7 @@ Owner: Ariel (engineering director, EMBA student). Audience: EMBA cohort in a ro
 - Before round 3: Priya joins; if any loop was closed, Jonas and Lea also join. If round 2 was ignored, Rui goes silent.
 
 ## Links to the Segovia week (Self-Leadership Week, Oct 2026)
-- Assignment brief: Appreciative Inquiry in a company, 6 minutes, free format (told it is guidance).
-  Upload to Blackboard before 9:30 Fri Oct 9. Final presentations Fri 12:10, chaired by Juan Luis Ramón.
+- Original brief (Oct 2026): Appreciative Inquiry in a company, 6-minute group presentation, free format.
 - Opening step 1 has no quote on purpose: "listen" is the familiar claim the next two steps complicate.
 - Opening step 2: "The questions we ask influence what people notice, discuss, and believe is possible" (Appreciative Inquiry, Tania Romero).
 - Opening step 3: "Asking without acting erodes trust faster than not asking at all" (Workplace Wellbeing Practices, Juan Luis Ramón).
@@ -82,7 +68,7 @@ Owner: Ariel (engineering director, EMBA student). Audience: EMBA cohort in a ro
 - Psychological safety is team-level, trust is between people (Eva Herber), hence "Trust builds psychological safety".
 - Closing: "Trust is built in very small moments" (Brené Brown, quoted in Psychological Safety);
   arch label "Growth is individual. Success is collective." (Burn On Awareness, Marcos Cajina).
-- `Build-the-Aqueduct.pdf`: backup of every scene (all 4s path, plus the all 3s ending). Regenerate after copy changes.
+- `Build-the-Aqueduct.pdf`: snapshot of the presentation-day version (Oct 2026), not the current self-guided one.
 
 ## Content
 - Characters: Marta (senior engineer), Rui (design engineer), Priya (graduate engineer). Generic engineering-team names.
@@ -90,22 +76,19 @@ Owner: Ariel (engineering director, EMBA student). Audience: EMBA cohort in a ro
 - Segovia hook: the aqueduct stands with no mortar, stones carry each other.
 
 ## Design
-- Single dark "dusk" look, projector-friendly. Tokens in `:root`: sky blues, granite stones, amber accent, red/green for outcomes.
-- Two-column layout (arch + team left, feedback panel right), stacks below 820px.
-- Type scales with min(width, height), so 1280×720 projectors and half-screen Kahoot windows fit without scrolling.
-  Extra tightening for short screens in the `max-height:760px` block.
+- Single dark "dusk" look. Tokens in `:root`: sky blues, granite stones, amber accent, red/green for outcomes.
+- Type scales with min(width, height) so desktop windows fit without scrolling; phones scroll.
 - Arch has a faint upper tier of small arches (`.tier`), Segovia's two-tier signature.
 - Face moods change real size (font-size), never `transform: scale`, so faces never overlap each other or the caption.
-- Presenter chrome stays quiet: outlined "Next" button; key hints hidden until `?` (or `H`).
-- Checked with an overlap/overflow sweep: every scene, three vote paths, at 1920×1080, 1366×768, 1280×720, 1024×768,
-  and Kahoot mode at 960×950, 960×1000, 640×620. Zero overlaps, zero overflow.
+- Opening panel is built once with room for every line, so the framework boxes never move.
+- Overlap/overflow sweep (every scene, three vote paths): 1920×1080, 1366×768, 1280×720, 1024×768, 960×950, 768×1024,
+  and phones 390×844, 360×740 (vertical scroll allowed there). Zero overlaps, no sideways scroll.
 - Favicon: inline base64 SVG (stone arch with amber keystone on the dusk background), so it works offline.
 - Respects `prefers-reduced-motion`.
 
 ## Hard constraints (don't break these)
-- Total talk is 6 minutes. Keep 3 rounds. Each round should take about 75 seconds.
-- No live network dependency beyond fonts: no live AI calls, no backend. Venue Wi-Fi is not trusted.
-- Must work from a local file on a laptop, fullscreen, driven by keyboard.
+- Keep 3 rounds; the whole game should take about 5 minutes.
+- No backend, no live AI calls, no tracking. One static file that works offline (fonts fall back to system sans).
 - Every scene must keep the message legible: leaders must act AND report back.
 
 ## Possible next steps (not requested yet, ask Ariel)
@@ -120,5 +103,5 @@ Owner: Ariel (engineering director, EMBA student). Audience: EMBA cohort in a ro
   - 2, 3, 1 (always act and tell) → arch completes, team grows
   - 1, 4, 2 (always act, don't tell) → +2 each round, a stone cracks each time, ends at 6, Tell 0/3
   - 3, 1, 1 (defend, listen only, act and tell) → Marta silent, Rui silent, no bonus, 4 stones
-- Check at 1920×1080 fullscreen and at a narrow width.
+- Check at 1920×1080, at a narrow window and on a phone size.
 - `node --check` on the extracted script catches syntax errors.
